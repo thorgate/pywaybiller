@@ -3,6 +3,8 @@
 ## Unreleased
 * **Breaking** Use refactored waybiller external API schema (exported via DRF-spectacular). Drop all previous schema
 patches and start from scratch.
+* Add `waybills_update_extra_fields_update` (`PUT waybills/{id}/update_extra_fields/`, sets `evr_waybill_number`).
+  The endpoint is taken from Waybiller branch `WB-4236-eudr-supporting-changes` and is not in production yet.
 
 ## Version 0.2.2
 * Do not require organizer_user_id for creating transport orders, as it may not bre required if default is configured on the server

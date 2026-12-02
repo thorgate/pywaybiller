@@ -250,6 +250,12 @@ from pywaybiller.openapi_client.models.external_api_waybill_dispatched_amounts i
 from pywaybiller.openapi_client.models.external_api_waybill_dispatched_amounts_request import (
     ExternalAPIWaybillDispatchedAmountsRequest,
 )
+from pywaybiller.openapi_client.models.external_api_waybill_extra_fields import (
+    ExternalAPIWaybillExtraFields,
+)
+from pywaybiller.openapi_client.models.external_api_waybill_extra_fields_request import (
+    ExternalAPIWaybillExtraFieldsRequest,
+)
 from pywaybiller.openapi_client.models.external_api_waybill_finish_drive_request import (
     ExternalAPIWaybillFinishDriveRequest,
 )

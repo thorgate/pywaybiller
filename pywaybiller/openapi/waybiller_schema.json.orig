@@ -5229,6 +5229,86 @@
         }
       }
     },
+    "/external-api/waybills/{id}/update_extra_fields/": {
+      "put": {
+        "operationId": "waybills_update_extra_fields_update",
+        "description": "Sets system fields of the waybill that are not editable otherwise.<br>\n        Available only to the owner of the waybill's origin, with an API key that is granted setting the waybill extra\n        fields; ask the customer support to grant it. Works in any waybill status, including `cancelled` and\n        `confirmed`.<br>\n        Send only the fields to change: a value overwrites the current one and `null` clears it, and omitted fields\n        keep their values. A field that cannot be set or an invalid value fails the whole request with `400` and an\n        error per field, and none of the values are saved.<br>\n        `evr_waybill_number` is a string of up to 64 characters, which may contain only the letters `A`-`Z` and\n        `a`-`z`, the digits `0`-`9` and `-`, and must start with a letter or a digit.<br>\n        The response contains the current values of all fields that can be set.\n        ",
+        "summary": "Updating extra fields",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A unique integer value identifying this waybill.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "Waybills"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExternalAPIWaybillExtraFieldsRequest"
+              },
+              "examples": {
+                "Example": {
+                  "value": {
+                    "evr_waybill_number": "VNS6821258"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "303": {
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "description": "Querying of the updated waybill."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExternalAPIWaybillExtraFields"
+                }
+              }
+            },
+            "description": ""
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "detail": {
+                      "type": "string",
+                      "example": "Provided API key is not correct or expired",
+                      "description": "Provided API key is not correct or expired"
+                    }
+                  }
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      }
+    },
     "/external-api/worklogs/": {
       "get": {
         "operationId": "worklogs_list",
@@ -10614,6 +10694,31 @@
         "required": [
           "dispatched_amounts"
         ]
+      },
+      "ExternalAPIWaybillExtraFields": {
+        "type": "object",
+        "properties": {
+          "evr_waybill_number": {
+            "type": "string",
+            "nullable": true,
+            "description": "EVR waybill number.",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$",
+            "maxLength": 64
+          }
+        }
+      },
+      "ExternalAPIWaybillExtraFieldsRequest": {
+        "type": "object",
+        "properties": {
+          "evr_waybill_number": {
+            "type": "string",
+            "nullable": true,
+            "minLength": 1,
+            "description": "EVR waybill number.",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$",
+            "maxLength": 64
+          }
+        }
       },
       "ExternalAPIWaybillFinishDriveRequest": {
         "type": "object",
