@@ -608,4 +608,4 @@ test = ["covdefaults (>=2.3)", "coverage (>=7.2.7)", "coverage-enable-subprocess
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.9,<4"
-content-hash = "eb1a4c8731d484453543f593d2cb3682b2c71cf0cadd328cdd0663e7f36e98f0"
+content-hash = "af4b7dea658465b2bc5cbb4cabeaca70042816ba2a5bb0d9a1f22fb4f8d253a3"
