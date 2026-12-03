@@ -42,8 +42,8 @@ openapi-build:
 	cp -r .openapi/openapi_client pywaybiller/openapi_client
 	cp -r .openapi/docs pywaybiller/docs
 	rm -rf .openapi
-	poetry run ruff check --select I pywaybiller/openapi_client --fix
-	poetry run ruff format pywaybiller/openapi_client
+	poetry run ruff check --isolated --select I pywaybiller/openapi_client --fix
+	poetry run ruff format --isolated pywaybiller/openapi_client
 
 .PHONY:
 openapi: openapi-apply-patch openapi-build
