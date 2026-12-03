@@ -13,16 +13,12 @@ The behaviour lives in generated files (``api_client.py``, ``rest.py``) and is a
 """
 
 import json
-import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 from urllib3.util.retry import Retry
 
 from pywaybiller import WaybillerClient
 from pywaybiller.openapi_client import (
-    ApiClient,
-    Configuration,
     ExternalAPIWaybillAccept,
     ExternalAPIWaybillAcceptRequest,
     ExternalAPIWaybillCancel,
@@ -39,88 +35,18 @@ from pywaybiller.openapi_client.exceptions import (
     NotFoundException,
     ServiceException,
 )
+from tests.http_helpers import API_KEY, API_KEY_HEADER, make_api_client
 
-API_KEY = "test-prefix.test-secret"
-API_KEY_HEADER = "X-Api-Key"
 EVR_NUMBER = "VNS6821258"
 
 
-class RecordingServer:
-    """A local HTTP server that answers with queued responses and records every request it gets."""
-
-    def __init__(self):
-        self.requests = []
-        self.responses = []
-        self.default_response = (200, {}, b"{}")
-        server = self
-
-        class Handler(BaseHTTPRequestHandler):
-            def _handle(self):
-                length = int(self.headers.get("Content-Length") or 0)
-                body = self.rfile.read(length) if length else b""
-                server.requests.append(
-                    {
-                        "method": self.command,
-                        "path": self.path,
-                        "headers": dict(self.headers.items()),
-                        "body": body,
-                    }
-                )
-                status, headers, payload = (
-                    server.responses.pop(0) if server.responses else server.default_response
-                )
-                self.send_response(status)
-                headers = {"Content-Type": "application/json", **headers}
-                for name, value in headers.items():
-                    self.send_header(name, value)
-                self.send_header("Content-Length", str(len(payload)))
-                self.end_headers()
-                self.wfile.write(payload)
-
-            do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = _handle
-
-            def log_message(self, *args):
-                pass
-
-        self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-        self.url = f"http://127.0.0.1:{self.httpd.server_address[1]}"
-        self.thread = threading.Thread(target=self.httpd.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
-
-    def queue(self, status, body=None, headers=None):
-        payload = b"" if body is None else (body if isinstance(body, bytes) else json.dumps(body).encode())
-        self.responses.append((status, headers or {}, payload))
-
-    def start(self):
-        self.thread.start()
-        return self
-
-    def stop(self):
-        self.httpd.shutdown()
-        self.httpd.server_close()
-
-
-@pytest.fixture
-def server():
-    s = RecordingServer().start()
-    yield s
-    s.stop()
-
-
-@pytest.fixture
-def elsewhere():
-    """The server a ``Location`` points to. It must never be contacted."""
-    s = RecordingServer().start()
-    yield s
-    s.stop()
-
-
 def make_api(server, retries=None):
-    configuration = Configuration(host=server.url, api_key={"ApiKeyAuth": API_KEY}, retries=retries)
-    return WaybillsApi(ApiClient(configuration))
+    return WaybillsApi(make_api_client(server, retries))
 
 
 # ``Configuration.retries`` as a consumer may set it: unset (urllib3's default Retry(3), which follows redirects), an
-# int, a Retry with a total, a Retry that explicitly follows redirects, a no-retry Retry.
+# int, False, a Retry with a total, a Retry that explicitly follows redirects, a no-retry Retry, a Retry that would
+# raise on a redirect.
 RETRIES = [
     pytest.param(None, id="retries-unset"),
     pytest.param(0, id="retries-0"),
@@ -131,6 +57,8 @@ RETRIES = [
         Retry(total=0, connect=0, read=0, status=0, other=0, redirect=0, raise_on_redirect=False),
         id="Retry-none",
     ),
+    pytest.param(False, id="retries-False"),
+    pytest.param(Retry(redirect=0, raise_on_redirect=True), id="Retry-redirect-0-raise"),
 ]
 
 
