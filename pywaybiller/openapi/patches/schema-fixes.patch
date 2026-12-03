@@ -1,5 +1,5 @@
---- ./pywaybiller/openapi/waybiller_schema.json	2026-09-28 14:31:51.396968669 +0300
-+++ ./pywaybiller/openapi/waybiller_schema-patched.json	2026-09-28 14:31:51.394968605 +0300
+--- ./pywaybiller/openapi/waybiller_schema.json	2026-12-03 17:55:17.757627115 +0200
++++ ./pywaybiller/openapi/waybiller_schema-patched.json	2026-12-03 17:55:17.797818366 +0200
 @@ -1,7 +1,7 @@
  {
    "openapi": "3.0.3",
@@ -29,7 +29,227 @@
              },
              "description": "Filters waybills where the dispatcher timestamp is less than the specified value."
            },
-@@ -5446,16 +5444,12 @@
+@@ -4443,6 +4441,25 @@
+             },
+             "description": ""
+           },
++          "303": {
++            "headers": {
++              "Location": {
++                "schema": {
++                  "type": "string",
++                  "format": "uri"
++                },
++                "description": "Querying of the created waybill."
++              }
++            },
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/ExternalAPIWaybillCreate"
++                }
++              }
++            },
++            "description": ""
++          },
+           "403": {
+             "content": {
+               "application/json": {
+@@ -4580,6 +4597,25 @@
+             },
+             "description": ""
+           },
++          "303": {
++            "headers": {
++              "Location": {
++                "schema": {
++                  "type": "string",
++                  "format": "uri"
++                },
++                "description": "Querying of the updated waybill."
++              }
++            },
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/ExternalAPIWaybillAccept"
++                }
++              }
++            },
++            "description": ""
++          },
+           "403": {
+             "content": {
+               "application/json": {
+@@ -4645,6 +4681,25 @@
+             },
+             "description": ""
+           },
++          "303": {
++            "headers": {
++              "Location": {
++                "schema": {
++                  "type": "string",
++                  "format": "uri"
++                },
++                "description": "Querying of the updated waybill."
++              }
++            },
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/ExternalAPIWaybillCancel"
++                }
++              }
++            },
++            "description": ""
++          },
+           "403": {
+             "content": {
+               "application/json": {
+@@ -4703,6 +4758,18 @@
+           "200": {
+             "description": "No response body"
+           },
++          "303": {
++            "headers": {
++              "Location": {
++                "schema": {
++                  "type": "string",
++                  "format": "uri"
++                },
++                "description": "Querying of the updated waybill."
++              }
++            },
++            "description": "No response body"
++          },
+           "403": {
+             "content": {
+               "application/json": {
+@@ -4826,6 +4893,18 @@
+           "200": {
+             "description": "No response body"
+           },
++          "303": {
++            "headers": {
++              "Location": {
++                "schema": {
++                  "type": "string",
++                  "format": "uri"
++                },
++                "description": "Querying of the updated waybill."
++              }
++            },
++            "description": "No response body"
++          },
+           "403": {
+             "content": {
+               "application/json": {
+@@ -4891,6 +4970,25 @@
+             },
+             "description": ""
+           },
++          "303": {
++            "headers": {
++              "Location": {
++                "schema": {
++                  "type": "string",
++                  "format": "uri"
++                },
++                "description": "Querying of the updated waybill."
++              }
++            },
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/ExternalAPIWaybillRefuse"
++                }
++              }
++            },
++            "description": ""
++          },
+           "403": {
+             "content": {
+               "application/json": {
+@@ -4956,6 +5054,25 @@
+             },
+             "description": ""
+           },
++          "303": {
++            "headers": {
++              "Location": {
++                "schema": {
++                  "type": "string",
++                  "format": "uri"
++                },
++                "description": "Querying of the updated waybill."
++              }
++            },
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/ExternalAPIWaybillStartDrive"
++                }
++              }
++            },
++            "description": ""
++          },
+           "403": {
+             "content": {
+               "application/json": {
+@@ -5021,6 +5138,25 @@
+             },
+             "description": ""
+           },
++          "303": {
++            "headers": {
++              "Location": {
++                "schema": {
++                  "type": "string",
++                  "format": "uri"
++                },
++                "description": "Querying of the updated waybill."
++              }
++            },
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/ExternalAPIWaybillAcceptedAmounts"
++                }
++              }
++            },
++            "description": ""
++          },
+           "403": {
+             "content": {
+               "application/json": {
+@@ -5209,6 +5345,25 @@
+             },
+             "description": ""
+           },
++          "303": {
++            "headers": {
++              "Location": {
++                "schema": {
++                  "type": "string",
++                  "format": "uri"
++                },
++                "description": "Querying of the updated waybill."
++              }
++            },
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/ExternalAPIWaybillDispatchedAmounts"
++                }
++              }
++            },
++            "description": ""
++          },
+           "403": {
+             "content": {
+               "application/json": {
+@@ -5526,16 +5681,12 @@
            "latitude": {
              "type": "number",
              "format": "double",
@@ -46,7 +266,7 @@
              "readOnly": true,
              "description": "Longitude coordinate of the destination's location"
            },
-@@ -6999,6 +6993,7 @@
+@@ -7079,6 +7230,7 @@
            "origin": {
              "type": "string",
              "readOnly": true,
@@ -54,7 +274,7 @@
              "description": "Name of the origin where the assortment is available",
              "maxLength": 255,
              "minLength": 1
-@@ -7006,6 +7001,7 @@
+@@ -7086,6 +7238,7 @@
            "assortment": {
              "type": "string",
              "readOnly": true,
@@ -62,7 +282,7 @@
              "description": "Name of the assortment",
              "maxLength": 255,
              "minLength": 1
-@@ -7031,14 +7027,12 @@
+@@ -7111,14 +7264,12 @@
                }
              ],
              "readOnly": true,
@@ -78,7 +298,7 @@
            "subset",
            "subset_type"
          ]
-@@ -8738,7 +8732,8 @@
+@@ -8818,7 +8969,8 @@
            "transport_order_id": {
              "type": "string",
              "minLength": 1,
@@ -88,7 +308,7 @@
            },
            "order_raw_id": {
              "type": "integer",
-@@ -9027,7 +9022,8 @@
+@@ -9107,7 +9259,8 @@
            "transport_order_id": {
              "type": "string",
              "readOnly": true,
@@ -98,7 +318,7 @@
            },
            "number": {
              "type": "string",
-@@ -10286,7 +10282,8 @@
+@@ -10366,7 +10519,8 @@
              "type": "string",
              "format": "date-time",
              "readOnly": true,
@@ -108,7 +328,7 @@
            },
            "confirmed_timestamp": {
              "type": "string",
-@@ -10311,11 +10308,13 @@
+@@ -10391,11 +10545,13 @@
            "navision_bin_code": {
              "type": "string",
              "readOnly": true,
@@ -124,7 +344,7 @@
            },
            "raw_data": {
              "allOf": [
-@@ -10576,7 +10575,8 @@
+@@ -10656,7 +10812,8 @@
            "evr_waybill_number": {
              "type": "string",
              "minLength": 1,
@@ -134,7 +354,7 @@
            }
          },
          "required": [
-@@ -10593,12 +10593,10 @@
+@@ -10673,12 +10830,10 @@
              "items": {
                "$ref": "#/components/schemas/ExternalAPIWaybillRowDispatchedAmount"
              },
@@ -149,7 +369,7 @@
        },
        "ExternalAPIWaybillDispatchedAmountsRequest": {
          "type": "object",
-@@ -10744,7 +10742,8 @@
+@@ -10849,7 +11004,8 @@
            "project": {
              "type": "string",
              "readOnly": true,
@@ -159,7 +379,7 @@
            },
            "raw_data": {
              "allOf": [
-@@ -10924,7 +10923,8 @@
+@@ -11029,7 +11185,8 @@
              "type": "object",
              "additionalProperties": {},
              "readOnly": true,
@@ -169,7 +389,7 @@
            },
            "user_defined_field_lock_states": {
              "type": "object",
-@@ -11390,7 +11390,8 @@
+@@ -11495,7 +11652,8 @@
              "type": "string",
              "format": "date-time",
              "readOnly": true,
@@ -179,7 +399,7 @@
            },
            "confirmed_timestamp": {
              "type": "string",
-@@ -11415,17 +11416,20 @@
+@@ -11520,17 +11678,20 @@
            "navision_bin_code": {
              "type": "string",
              "readOnly": true,
@@ -203,7 +423,7 @@
            },
            "transport_costs": {
              "allOf": [
-@@ -11441,7 +11445,9 @@
+@@ -11546,7 +11707,9 @@
              "items": {
                "$ref": "#/components/schemas/ExternalAPIWaybillReadingPairs"
              },
@@ -214,7 +434,7 @@
            },
            "raw_data": {
              "allOf": [
-@@ -11485,7 +11491,6 @@
+@@ -11590,7 +11753,6 @@
            "pdf_url",
            "project",
            "raw_data",
@@ -222,7 +442,7 @@
            "receiver_company_name",
            "receiver_company_reg_code",
            "rows",
-@@ -11554,7 +11559,8 @@
+@@ -11659,7 +11821,8 @@
            "subset_type_name": {
              "type": "string",
              "readOnly": true,
@@ -232,7 +452,7 @@
            },
            "subset_object_raw_id": {
              "type": "integer",
-@@ -11563,7 +11569,8 @@
+@@ -11668,7 +11831,8 @@
            "subset_object_name": {
              "type": "string",
              "readOnly": true,
@@ -242,7 +462,7 @@
            },
            "extra_information_long": {
              "type": "string",
-@@ -11792,13 +11799,13 @@
+@@ -11897,13 +12061,13 @@
            "assortment_id": {
              "type": "string",
              "readOnly": true,

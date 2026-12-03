@@ -165,6 +165,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillAccept",
+            "303": "ExternalAPIWaybillAccept",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -237,6 +238,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillAccept",
+            "303": "ExternalAPIWaybillAccept",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -309,6 +311,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillAccept",
+            "303": "ExternalAPIWaybillAccept",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -443,6 +446,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillCancel",
+            "303": "ExternalAPIWaybillCancel",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -515,6 +519,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillCancel",
+            "303": "ExternalAPIWaybillCancel",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -587,6 +592,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillCancel",
+            "303": "ExternalAPIWaybillCancel",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -721,6 +727,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": None,
+            "303": None,
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -793,6 +800,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": None,
+            "303": None,
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -865,6 +873,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": None,
+            "303": None,
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -992,6 +1001,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "201": "ExternalAPIWaybillCreate",
+            "303": "ExternalAPIWaybillCreate",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -1057,6 +1067,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "201": "ExternalAPIWaybillCreate",
+            "303": "ExternalAPIWaybillCreate",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -1122,6 +1133,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "201": "ExternalAPIWaybillCreate",
+            "303": "ExternalAPIWaybillCreate",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -1522,6 +1534,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": None,
+            "303": None,
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -1594,6 +1607,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": None,
+            "303": None,
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -1666,6 +1680,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": None,
+            "303": None,
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -3748,6 +3763,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillRefuse",
+            "303": "ExternalAPIWaybillRefuse",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -3820,6 +3836,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillRefuse",
+            "303": "ExternalAPIWaybillRefuse",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -3892,6 +3909,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillRefuse",
+            "303": "ExternalAPIWaybillRefuse",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -4273,6 +4291,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillStartDrive",
+            "303": "ExternalAPIWaybillStartDrive",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -4345,6 +4364,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillStartDrive",
+            "303": "ExternalAPIWaybillStartDrive",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -4417,6 +4437,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillStartDrive",
+            "303": "ExternalAPIWaybillStartDrive",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -4551,6 +4572,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillAcceptedAmounts",
+            "303": "ExternalAPIWaybillAcceptedAmounts",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -4623,6 +4645,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillAcceptedAmounts",
+            "303": "ExternalAPIWaybillAcceptedAmounts",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -4695,6 +4718,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillAcceptedAmounts",
+            "303": "ExternalAPIWaybillAcceptedAmounts",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -5116,6 +5140,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillDispatchedAmounts",
+            "303": "ExternalAPIWaybillDispatchedAmounts",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -5188,6 +5213,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillDispatchedAmounts",
+            "303": "ExternalAPIWaybillDispatchedAmounts",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -5260,6 +5286,7 @@ class WaybillsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPIWaybillDispatchedAmounts",
+            "303": "ExternalAPIWaybillDispatchedAmounts",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
