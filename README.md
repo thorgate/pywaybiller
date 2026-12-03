@@ -32,6 +32,27 @@ for waybill in client.waybills.all(
 
 All endpoint uses generator. It will load data page by page, querying later pages only if you need them.
 
+### Actions answer 303 See Other
+
+Waybiller answers a successful action (creating a waybill, accepting, commenting, updating extra fields, ...) with
+`303 See Other`, a JSON body and a `Location` header pointing to the object. When the endpoint declares that status,
+the generated method returns the body as usual; use the `_with_http_info` variant to see the status and the
+`Location`:
+
+```python
+from pywaybiller.openapi_client import ExternalAPIWaybillExtraFieldsRequest
+
+response = client.waybills.waybills_update_extra_fields_update_with_http_info(
+    42, ExternalAPIWaybillExtraFieldsRequest(evr_waybill_number="VNS6821258")
+)
+response.status_code          # 303
+response.headers["Location"]  # the waybill's URL
+response.data                 # ExternalAPIWaybillExtraFields
+```
+
+Any other non-2xx status raises `ApiException` (or its subclass for the status). The client never follows a
+redirect, whatever `Configuration.retries` is: a 3xx is returned (or raised) as it is.
+
 ## Saving data for later
 
 ```python
