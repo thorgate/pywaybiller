@@ -313,7 +313,14 @@ class ApiClient:
                     response_text, response_type, content_type
                 )
         finally:
-            if not 200 <= response_data.status <= 299:
+            # pywaybiller: a 3xx the endpoint declares (Waybiller: 303 See Other) is a success
+            if not (
+                200 <= response_data.status <= 299
+                or (
+                    300 <= response_data.status <= 399
+                    and str(response_data.status) in response_types_map
+                )
+            ):
                 raise ApiException.from_response(
                     http_resp=response_data,
                     body=response_text,
