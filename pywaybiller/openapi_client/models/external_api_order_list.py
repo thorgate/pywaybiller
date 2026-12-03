@@ -16,10 +16,9 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from datetime import date
 from typing import Any, ClassVar, Dict, List, Optional, Set
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing_extensions import Annotated, Self
 
 from pywaybiller.openapi_client.models.external_api_order_origin import (
@@ -43,7 +42,7 @@ class ExternalAPIOrderList(BaseModel):
         description="Unique order reference number"
     )
     status: OrderStatusEnum = Field(description="Current status of the order")
-    period: List[date] = Field(description="Date range when the order is active")
+    period: List[StrictStr] = Field(description="Date range when the order is active")
     origins: List[ExternalAPIOrderOrigin] = Field(
         description="List of origins associated with this order"
     )

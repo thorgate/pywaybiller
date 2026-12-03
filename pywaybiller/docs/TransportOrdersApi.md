@@ -90,12 +90,13 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**303** |  |  -  |
 **403** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **transport_orders_create**
-> transport_orders_create(external_api_transport_order_request)
+> ExternalAPITransportOrderRetrieve transport_orders_create(external_api_transport_order_request)
 
 Creation of a transport order
 
@@ -110,6 +111,7 @@ Creates a new transport order.<br><br>
 ```python
 import openapi_client
 from openapi_client.models.external_api_transport_order_request import ExternalAPITransportOrderRequest
+from openapi_client.models.external_api_transport_order_retrieve import ExternalAPITransportOrderRetrieve
 from openapi_client.rest import ApiException
 from pprint import pprint
 
@@ -138,7 +140,9 @@ with openapi_client.ApiClient(configuration) as api_client:
 
     try:
         # Creation of a transport order
-        api_instance.transport_orders_create(external_api_transport_order_request)
+        api_response = api_instance.transport_orders_create(external_api_transport_order_request)
+        print("The response of TransportOrdersApi->transport_orders_create:\n")
+        pprint(api_response)
     except Exception as e:
         print("Exception when calling TransportOrdersApi->transport_orders_create: %s\n" % e)
 ```
@@ -154,7 +158,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**ExternalAPITransportOrderRetrieve**](ExternalAPITransportOrderRetrieve.md)
 
 ### Authorization
 
@@ -169,6 +173,7 @@ void (empty response body)
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+**201** |  |  -  |
 **303** |  |  -  |
 **403** |  |  -  |
 
@@ -392,7 +397,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **transport_orders_update**
-> transport_orders_update(id, external_api_transport_order_update_request)
+> ExternalAPITransportOrderRetrieve transport_orders_update(id, external_api_transport_order_update_request)
 
 Editing of a transport order
 
@@ -404,6 +409,7 @@ Edits a transport order.
 
 ```python
 import openapi_client
+from openapi_client.models.external_api_transport_order_retrieve import ExternalAPITransportOrderRetrieve
 from openapi_client.models.external_api_transport_order_update_request import ExternalAPITransportOrderUpdateRequest
 from openapi_client.rest import ApiException
 from pprint import pprint
@@ -434,7 +440,9 @@ with openapi_client.ApiClient(configuration) as api_client:
 
     try:
         # Editing of a transport order
-        api_instance.transport_orders_update(id, external_api_transport_order_update_request)
+        api_response = api_instance.transport_orders_update(id, external_api_transport_order_update_request)
+        print("The response of TransportOrdersApi->transport_orders_update:\n")
+        pprint(api_response)
     except Exception as e:
         print("Exception when calling TransportOrdersApi->transport_orders_update: %s\n" % e)
 ```
@@ -451,7 +459,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**ExternalAPITransportOrderRetrieve**](ExternalAPITransportOrderRetrieve.md)
 
 ### Authorization
 
@@ -466,6 +474,7 @@ void (empty response body)
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+**200** |  |  -  |
 **303** |  |  -  |
 **403** |  |  -  |
 

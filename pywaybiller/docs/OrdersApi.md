@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 
 # **orders_create**
-> orders_create(external_api_order_create_request)
+> ExternalAPIOrderCreate orders_create(external_api_order_create_request)
 
 Creation of an order
 
@@ -29,6 +29,7 @@ Creates a new order.<br><br>
 
 ```python
 import openapi_client
+from openapi_client.models.external_api_order_create import ExternalAPIOrderCreate
 from openapi_client.models.external_api_order_create_request import ExternalAPIOrderCreateRequest
 from openapi_client.rest import ApiException
 from pprint import pprint
@@ -58,7 +59,9 @@ with openapi_client.ApiClient(configuration) as api_client:
 
     try:
         # Creation of an order
-        api_instance.orders_create(external_api_order_create_request)
+        api_response = api_instance.orders_create(external_api_order_create_request)
+        print("The response of OrdersApi->orders_create:\n")
+        pprint(api_response)
     except Exception as e:
         print("Exception when calling OrdersApi->orders_create: %s\n" % e)
 ```
@@ -74,7 +77,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**ExternalAPIOrderCreate**](ExternalAPIOrderCreate.md)
 
 ### Authorization
 
@@ -89,6 +92,7 @@ void (empty response body)
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+**201** |  |  -  |
 **303** |  |  -  |
 **403** |  |  -  |
 
@@ -260,7 +264,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **orders_transportation_update**
-> orders_transportation_update(id, external_api_partial_order_update_request=external_api_partial_order_update_request)
+> ExternalAPIPartialOrderUpdate orders_transportation_update(id, external_api_partial_order_update_request=external_api_partial_order_update_request)
 
 Editing of an order transportation companies and vehicles
 
@@ -272,6 +276,7 @@ Edits order transportation companies and vehicles data. It is allowed to be used
 
 ```python
 import openapi_client
+from openapi_client.models.external_api_partial_order_update import ExternalAPIPartialOrderUpdate
 from openapi_client.models.external_api_partial_order_update_request import ExternalAPIPartialOrderUpdateRequest
 from openapi_client.rest import ApiException
 from pprint import pprint
@@ -302,7 +307,9 @@ with openapi_client.ApiClient(configuration) as api_client:
 
     try:
         # Editing of an order transportation companies and vehicles
-        api_instance.orders_transportation_update(id, external_api_partial_order_update_request=external_api_partial_order_update_request)
+        api_response = api_instance.orders_transportation_update(id, external_api_partial_order_update_request=external_api_partial_order_update_request)
+        print("The response of OrdersApi->orders_transportation_update:\n")
+        pprint(api_response)
     except Exception as e:
         print("Exception when calling OrdersApi->orders_transportation_update: %s\n" % e)
 ```
@@ -319,7 +326,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**ExternalAPIPartialOrderUpdate**](ExternalAPIPartialOrderUpdate.md)
 
 ### Authorization
 
@@ -334,13 +341,14 @@ void (empty response body)
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+**200** |  |  -  |
 **303** |  |  -  |
 **403** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **orders_update**
-> orders_update(id, external_api_order_update_request=external_api_order_update_request)
+> ExternalAPIOrderUpdate orders_update(id, external_api_order_update_request=external_api_order_update_request)
 
 Editing of an order
 
@@ -352,6 +360,7 @@ Edits order. It is allowed to be used by order's owner company
 
 ```python
 import openapi_client
+from openapi_client.models.external_api_order_update import ExternalAPIOrderUpdate
 from openapi_client.models.external_api_order_update_request import ExternalAPIOrderUpdateRequest
 from openapi_client.rest import ApiException
 from pprint import pprint
@@ -382,7 +391,9 @@ with openapi_client.ApiClient(configuration) as api_client:
 
     try:
         # Editing of an order
-        api_instance.orders_update(id, external_api_order_update_request=external_api_order_update_request)
+        api_response = api_instance.orders_update(id, external_api_order_update_request=external_api_order_update_request)
+        print("The response of OrdersApi->orders_update:\n")
+        pprint(api_response)
     except Exception as e:
         print("Exception when calling OrdersApi->orders_update: %s\n" % e)
 ```
@@ -399,7 +410,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**ExternalAPIOrderUpdate**](ExternalAPIOrderUpdate.md)
 
 ### Authorization
 
@@ -414,6 +425,7 @@ void (empty response body)
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+**200** |  |  -  |
 **303** |  |  -  |
 **403** |  |  -  |
 

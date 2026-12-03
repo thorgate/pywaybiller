@@ -62,6 +62,9 @@ from pywaybiller.openapi_client.models.external_api_waybill_dispatched_amounts i
 from pywaybiller.openapi_client.models.external_api_waybill_dispatched_amounts_request import (
     ExternalAPIWaybillDispatchedAmountsRequest,
 )
+from pywaybiller.openapi_client.models.external_api_waybill_extra_fields import (
+    ExternalAPIWaybillExtraFields,
+)
 from pywaybiller.openapi_client.models.external_api_waybill_extra_fields_request import (
     ExternalAPIWaybillExtraFieldsRequest,
 )
@@ -4813,7 +4816,7 @@ class WaybillsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ExternalAPIWaybillRetrieve:
+    ) -> Dict[str, WaybillsUpdateCustomFieldsUpdateRequestValue]:
         """Updating custom fields
 
         Updates custom fields defined by the customer support.<br>         The values of the fields must match the type assigned to the field. If the field is of type `timestamp`,         the value must be an integer representing the timestamp in milliseconds.<br>         Fields your company does not own are ignored: they are skipped and the remaining values are still saved.<br>         A field your company owns cannot be changed while any of the companies owning it has locked its custom fields         on the waybill; resending the current value of a locked field is allowed. If any submitted value is locked or         invalid, the response is `400` with an error per field and none of the submitted values are saved.<br>         Locking and unlocking custom fields is not currently available through the API and must be done in the main app.
@@ -4854,7 +4857,7 @@ class WaybillsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            "200": "ExternalAPIWaybillRetrieve",
+            "200": "Dict[str, WaybillsUpdateCustomFieldsUpdateRequestValue]",
             "303": "Dict[str, WaybillsUpdateCustomFieldsUpdateRequestValue]",
             "403": "DestinationsList403Response",
         }
@@ -4888,7 +4891,7 @@ class WaybillsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[ExternalAPIWaybillRetrieve]:
+    ) -> ApiResponse[Dict[str, WaybillsUpdateCustomFieldsUpdateRequestValue]]:
         """Updating custom fields
 
         Updates custom fields defined by the customer support.<br>         The values of the fields must match the type assigned to the field. If the field is of type `timestamp`,         the value must be an integer representing the timestamp in milliseconds.<br>         Fields your company does not own are ignored: they are skipped and the remaining values are still saved.<br>         A field your company owns cannot be changed while any of the companies owning it has locked its custom fields         on the waybill; resending the current value of a locked field is allowed. If any submitted value is locked or         invalid, the response is `400` with an error per field and none of the submitted values are saved.<br>         Locking and unlocking custom fields is not currently available through the API and must be done in the main app.
@@ -4929,7 +4932,7 @@ class WaybillsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            "200": "ExternalAPIWaybillRetrieve",
+            "200": "Dict[str, WaybillsUpdateCustomFieldsUpdateRequestValue]",
             "303": "Dict[str, WaybillsUpdateCustomFieldsUpdateRequestValue]",
             "403": "DestinationsList403Response",
         }
@@ -5004,7 +5007,7 @@ class WaybillsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            "200": "ExternalAPIWaybillRetrieve",
+            "200": "Dict[str, WaybillsUpdateCustomFieldsUpdateRequestValue]",
             "303": "Dict[str, WaybillsUpdateCustomFieldsUpdateRequestValue]",
             "403": "DestinationsList403Response",
         }
@@ -5381,7 +5384,7 @@ class WaybillsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
+    ) -> ExternalAPIWaybillExtraFields:
         """Updating extra fields
 
         Sets system fields of the waybill that are not editable otherwise.<br>         Available only to the owner of the waybill's origin, with an API key that is granted setting the waybill extra         fields; ask the customer support to grant it. Works in any waybill status, including `cancelled` and         `confirmed`.<br>         Send only the fields to change: a value overwrites the current one and `null` clears it, and omitted fields         keep their values. A field that cannot be set or an invalid value fails the whole request with `400` and an         error per field, and none of the values are saved.<br>         `evr_waybill_number` is a string of up to 64 characters, which may contain only the letters `A`-`Z` and         `a`-`z`, the digits `0`-`9` and `-`, and must start with a letter or a digit.<br>         The response contains the current values of all fields that can be set.
@@ -5422,6 +5425,7 @@ class WaybillsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "200": "ExternalAPIWaybillExtraFields",
             "303": "ExternalAPIWaybillExtraFields",
             "403": "DestinationsList403Response",
         }
@@ -5455,7 +5459,7 @@ class WaybillsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
+    ) -> ApiResponse[ExternalAPIWaybillExtraFields]:
         """Updating extra fields
 
         Sets system fields of the waybill that are not editable otherwise.<br>         Available only to the owner of the waybill's origin, with an API key that is granted setting the waybill extra         fields; ask the customer support to grant it. Works in any waybill status, including `cancelled` and         `confirmed`.<br>         Send only the fields to change: a value overwrites the current one and `null` clears it, and omitted fields         keep their values. A field that cannot be set or an invalid value fails the whole request with `400` and an         error per field, and none of the values are saved.<br>         `evr_waybill_number` is a string of up to 64 characters, which may contain only the letters `A`-`Z` and         `a`-`z`, the digits `0`-`9` and `-`, and must start with a letter or a digit.<br>         The response contains the current values of all fields that can be set.
@@ -5496,6 +5500,7 @@ class WaybillsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "200": "ExternalAPIWaybillExtraFields",
             "303": "ExternalAPIWaybillExtraFields",
             "403": "DestinationsList403Response",
         }
@@ -5570,6 +5575,7 @@ class WaybillsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "200": "ExternalAPIWaybillExtraFields",
             "303": "ExternalAPIWaybillExtraFields",
             "403": "DestinationsList403Response",
         }

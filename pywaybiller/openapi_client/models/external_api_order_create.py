@@ -16,7 +16,6 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from datetime import date
 from typing import Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import (
@@ -59,7 +58,7 @@ class ExternalAPIOrderCreate(BaseModel):
     order_id: StrictStr = Field(
         description="Unique identifier for this order in your system"
     )
-    period: Annotated[List[date], Field(min_length=2, max_length=2)] = Field(
+    period: Annotated[List[StrictStr], Field(min_length=2, max_length=2)] = Field(
         description="The date range when the order is active"
     )
     owner_raw_id: StrictStr = Field(

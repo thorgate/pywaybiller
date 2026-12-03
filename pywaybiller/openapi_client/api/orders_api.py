@@ -19,14 +19,23 @@ from typing_extensions import Annotated
 
 from pywaybiller.openapi_client.api_client import ApiClient, RequestSerialized
 from pywaybiller.openapi_client.api_response import ApiResponse
+from pywaybiller.openapi_client.models.external_api_order_create import (
+    ExternalAPIOrderCreate,
+)
 from pywaybiller.openapi_client.models.external_api_order_create_request import (
     ExternalAPIOrderCreateRequest,
 )
 from pywaybiller.openapi_client.models.external_api_order_retrieve import (
     ExternalAPIOrderRetrieve,
 )
+from pywaybiller.openapi_client.models.external_api_order_update import (
+    ExternalAPIOrderUpdate,
+)
 from pywaybiller.openapi_client.models.external_api_order_update_request import (
     ExternalAPIOrderUpdateRequest,
+)
+from pywaybiller.openapi_client.models.external_api_partial_order_update import (
+    ExternalAPIPartialOrderUpdate,
 )
 from pywaybiller.openapi_client.models.external_api_partial_order_update_request import (
     ExternalAPIPartialOrderUpdateRequest,
@@ -64,7 +73,7 @@ class OrdersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
+    ) -> ExternalAPIOrderCreate:
         """Creation of an order
 
         Creates a new order.<br><br>         **NB!** All posted IDs are IDs in your system and these are used to match objects in your system with objects in Waybiller.         It is also possible to use the Waybiller IDs (`_raw_id`)         (if you have received it via GET endpoints (e.g. Destinations, Origin assortments).         Exception is `client`, where the `reg_code` is used as raw id.
@@ -102,6 +111,7 @@ class OrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "201": "ExternalAPIOrderCreate",
             "303": "ExternalAPIOrderCreate",
             "403": "DestinationsList403Response",
         }
@@ -129,7 +139,7 @@ class OrdersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
+    ) -> ApiResponse[ExternalAPIOrderCreate]:
         """Creation of an order
 
         Creates a new order.<br><br>         **NB!** All posted IDs are IDs in your system and these are used to match objects in your system with objects in Waybiller.         It is also possible to use the Waybiller IDs (`_raw_id`)         (if you have received it via GET endpoints (e.g. Destinations, Origin assortments).         Exception is `client`, where the `reg_code` is used as raw id.
@@ -167,6 +177,7 @@ class OrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "201": "ExternalAPIOrderCreate",
             "303": "ExternalAPIOrderCreate",
             "403": "DestinationsList403Response",
         }
@@ -232,6 +243,7 @@ class OrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "201": "ExternalAPIOrderCreate",
             "303": "ExternalAPIOrderCreate",
             "403": "DestinationsList403Response",
         }
@@ -881,7 +893,7 @@ class OrdersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
+    ) -> ExternalAPIPartialOrderUpdate:
         """Editing of an order transportation companies and vehicles
 
         Edits order transportation companies and vehicles data. It is allowed to be used by order's client company
@@ -922,6 +934,7 @@ class OrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "200": "ExternalAPIPartialOrderUpdate",
             "303": "ExternalAPIPartialOrderUpdate",
             "403": "DestinationsList403Response",
         }
@@ -955,7 +968,7 @@ class OrdersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
+    ) -> ApiResponse[ExternalAPIPartialOrderUpdate]:
         """Editing of an order transportation companies and vehicles
 
         Edits order transportation companies and vehicles data. It is allowed to be used by order's client company
@@ -996,6 +1009,7 @@ class OrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "200": "ExternalAPIPartialOrderUpdate",
             "303": "ExternalAPIPartialOrderUpdate",
             "403": "DestinationsList403Response",
         }
@@ -1070,6 +1084,7 @@ class OrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "200": "ExternalAPIPartialOrderUpdate",
             "303": "ExternalAPIPartialOrderUpdate",
             "403": "DestinationsList403Response",
         }
@@ -1165,7 +1180,7 @@ class OrdersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
+    ) -> ExternalAPIOrderUpdate:
         """Editing of an order
 
         Edits order. It is allowed to be used by order's owner company
@@ -1206,6 +1221,7 @@ class OrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "200": "ExternalAPIOrderUpdate",
             "303": "ExternalAPIOrderUpdate",
             "403": "DestinationsList403Response",
         }
@@ -1239,7 +1255,7 @@ class OrdersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
+    ) -> ApiResponse[ExternalAPIOrderUpdate]:
         """Editing of an order
 
         Edits order. It is allowed to be used by order's owner company
@@ -1280,6 +1296,7 @@ class OrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "200": "ExternalAPIOrderUpdate",
             "303": "ExternalAPIOrderUpdate",
             "403": "DestinationsList403Response",
         }
@@ -1354,6 +1371,7 @@ class OrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "200": "ExternalAPIOrderUpdate",
             "303": "ExternalAPIOrderUpdate",
             "403": "DestinationsList403Response",
         }

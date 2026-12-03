@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **number** | **str** | Unique order reference number | [readonly] 
 **status** | [**OrderStatusEnum**](OrderStatusEnum.md) | Current status of the order | [readonly] 
 **order_id** | **str** | Unique identifier for this order in your system | [readonly] 
-**period** | **List[date]** | The date range when the order is active | 
+**period** | **List[str]** | The date range when the order is active | 
 **owner_raw_id** | **str** | Unique identifier for the company that owns this order | [readonly] 
 **owner_company_name** | **str** | Name of the company who owns the order | [readonly] 
 **client_id** | **str** | Unique identifier for the client company of this order in your system | [readonly] 

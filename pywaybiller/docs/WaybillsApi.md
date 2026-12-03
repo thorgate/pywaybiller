@@ -1057,7 +1057,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **waybills_update_custom_fields_update**
-> ExternalAPIWaybillRetrieve waybills_update_custom_fields_update(id, request_body=request_body)
+> Dict[str, WaybillsUpdateCustomFieldsUpdateRequestValue] waybills_update_custom_fields_update(id, request_body=request_body)
 
 Updating custom fields
 
@@ -1077,7 +1077,6 @@ Updates custom fields defined by the customer support.<br>
 
 ```python
 import openapi_client
-from openapi_client.models.external_api_waybill_retrieve import ExternalAPIWaybillRetrieve
 from openapi_client.models.waybills_update_custom_fields_update_request_value import WaybillsUpdateCustomFieldsUpdateRequestValue
 from openapi_client.rest import ApiException
 from pprint import pprint
@@ -1127,7 +1126,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ExternalAPIWaybillRetrieve**](ExternalAPIWaybillRetrieve.md)
+[**Dict[str, WaybillsUpdateCustomFieldsUpdateRequestValue]**](WaybillsUpdateCustomFieldsUpdateRequestValue.md)
 
 ### Authorization
 
@@ -1236,7 +1235,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **waybills_update_extra_fields_update**
-> waybills_update_extra_fields_update(id, external_api_waybill_extra_fields_request=external_api_waybill_extra_fields_request)
+> ExternalAPIWaybillExtraFields waybills_update_extra_fields_update(id, external_api_waybill_extra_fields_request=external_api_waybill_extra_fields_request)
 
 Updating extra fields
 
@@ -1258,6 +1257,7 @@ Sets system fields of the waybill that are not editable otherwise.<br>
 
 ```python
 import openapi_client
+from openapi_client.models.external_api_waybill_extra_fields import ExternalAPIWaybillExtraFields
 from openapi_client.models.external_api_waybill_extra_fields_request import ExternalAPIWaybillExtraFieldsRequest
 from openapi_client.rest import ApiException
 from pprint import pprint
@@ -1288,7 +1288,9 @@ with openapi_client.ApiClient(configuration) as api_client:
 
     try:
         # Updating extra fields
-        api_instance.waybills_update_extra_fields_update(id, external_api_waybill_extra_fields_request=external_api_waybill_extra_fields_request)
+        api_response = api_instance.waybills_update_extra_fields_update(id, external_api_waybill_extra_fields_request=external_api_waybill_extra_fields_request)
+        print("The response of WaybillsApi->waybills_update_extra_fields_update:\n")
+        pprint(api_response)
     except Exception as e:
         print("Exception when calling WaybillsApi->waybills_update_extra_fields_update: %s\n" % e)
 ```
@@ -1305,7 +1307,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**ExternalAPIWaybillExtraFields**](ExternalAPIWaybillExtraFields.md)
 
 ### Authorization
 
@@ -1320,6 +1322,7 @@ void (empty response body)
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
+**200** |  |  -  |
 **303** |  |  * Location - Querying of the updated waybill. <br>  |
 **403** |  |  -  |
 

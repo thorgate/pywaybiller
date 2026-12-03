@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**period** | **List[date]** | Date range when the order is active | [optional] 
+**period** | **List[str]** | Date range when the order is active | [optional] 
 **client_id** | **str** | Unique identifier for the client company of this order in your system | [readonly] 
 **client_company_reg_code** | **str** | The company reg code for whom the order is created for. Used as raw id to match the company, if it exists. Required if the &#x60;client_id&#x60; is not provided | [optional] 
 **client_company_name** | **str** | Name of the company for whom the order is created for. Only used if a company with the given &#x60;client_company_reg_code&#x60; does not exist | [optional] 

@@ -116,6 +116,7 @@ class TransportOrdersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPITransportOrderCancel",
+            "303": "ExternalAPITransportOrderCancel",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -190,6 +191,7 @@ class TransportOrdersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPITransportOrderCancel",
+            "303": "ExternalAPITransportOrderCancel",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -264,6 +266,7 @@ class TransportOrdersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             "200": "ExternalAPITransportOrderCancel",
+            "303": "ExternalAPITransportOrderCancel",
             "403": "DestinationsList403Response",
         }
         response_data = self.api_client.call_api(
@@ -352,7 +355,7 @@ class TransportOrdersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
+    ) -> ExternalAPITransportOrderRetrieve:
         """Creation of a transport order
 
         Creates a new transport order.<br><br>         **NB!** All posted IDs are IDs in your system and these are used to match objects in your system with objects in Waybiller.
@@ -390,6 +393,7 @@ class TransportOrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "201": "ExternalAPITransportOrderRetrieve",
             "303": "ExternalAPITransportOrderRetrieve",
             "403": "DestinationsList403Response",
         }
@@ -417,7 +421,7 @@ class TransportOrdersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
+    ) -> ApiResponse[ExternalAPITransportOrderRetrieve]:
         """Creation of a transport order
 
         Creates a new transport order.<br><br>         **NB!** All posted IDs are IDs in your system and these are used to match objects in your system with objects in Waybiller.
@@ -455,6 +459,7 @@ class TransportOrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "201": "ExternalAPITransportOrderRetrieve",
             "303": "ExternalAPITransportOrderRetrieve",
             "403": "DestinationsList403Response",
         }
@@ -520,6 +525,7 @@ class TransportOrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "201": "ExternalAPITransportOrderRetrieve",
             "303": "ExternalAPITransportOrderRetrieve",
             "403": "DestinationsList403Response",
         }
@@ -2028,7 +2034,7 @@ class TransportOrdersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> None:
+    ) -> ExternalAPITransportOrderRetrieve:
         """Editing of a transport order
 
         Edits a transport order.
@@ -2069,6 +2075,7 @@ class TransportOrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "200": "ExternalAPITransportOrderRetrieve",
             "303": "ExternalAPITransportOrderRetrieve",
             "403": "DestinationsList403Response",
         }
@@ -2102,7 +2109,7 @@ class TransportOrdersApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[None]:
+    ) -> ApiResponse[ExternalAPITransportOrderRetrieve]:
         """Editing of a transport order
 
         Edits a transport order.
@@ -2143,6 +2150,7 @@ class TransportOrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "200": "ExternalAPITransportOrderRetrieve",
             "303": "ExternalAPITransportOrderRetrieve",
             "403": "DestinationsList403Response",
         }
@@ -2217,6 +2225,7 @@ class TransportOrdersApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
+            "200": "ExternalAPITransportOrderRetrieve",
             "303": "ExternalAPITransportOrderRetrieve",
             "403": "DestinationsList403Response",
         }

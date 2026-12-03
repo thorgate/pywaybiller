@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **order_id** | **str** | Unique identifier of the order in Waybiller | [readonly] 
 **number** | **str** | Unique order reference number | [readonly] 
 **status** | [**OrderStatusEnum**](OrderStatusEnum.md) | Current status of the order | [readonly] 
-**period** | **List[date]** | Date range when the order is active | [readonly] 
+**period** | **List[str]** | Date range when the order is active | [readonly] 
 **origins** | [**List[ExternalAPIOrderOrigin]**](ExternalAPIOrderOrigin.md) | List of origins associated with this order | [readonly] 
 **owner_company_name** | **str** | Name of the company that owns this order | [readonly] 
 **client_company_name** | **str** | Name of the client company for whom this order was created | [readonly] 
